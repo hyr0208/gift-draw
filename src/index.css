@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --color-cream: #fbf6ee;
+  --color-ink: #2a211c;
+  --color-berry: #d23a2e;
+  --color-berry-dark: #a92a20;
+  --color-pine: #1f6b48;
+  --color-gold: #e8b04a;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+@keyframes pop {
+  0% { transform: scale(.6); opacity: 0 }
+  60% { transform: scale(1.08); opacity: 1 }
+  100% { transform: scale(1) }
+}
+@keyframes wiggle {
+  0%,100% { transform: rotate(-6deg) }
+  50% { transform: rotate(6deg) }
+}
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0) }
+  100% { transform: translateY(110vh) rotate(540deg) }
+}
+.animate-pop { animation: pop .45s cubic-bezier(.2,.9,.3,1.2) both }
+.animate-wiggle { animation: wiggle .25s ease-in-out infinite }
