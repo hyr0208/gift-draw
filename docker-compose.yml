@@ -1,7 +1,16 @@
+# 빌드 없이 실행: release 폴더(미리 빌드된 화면 + 서버 한 파일)를 node 이미지로 바로 띄움
+# release 폴더 갱신: 맥에서 npm run release
 services:
   gift-draw:
-    build: .
+    image: node:22-alpine
     container_name: gift-draw
+    working_dir: /app
+    command: ["node", "server.mjs"]
+    environment:
+      - NODE_ENV=production
+      - PORT=3008
+    volumes:
+      - ./release:/app:ro
     ports:
       - "3008:3008"
     restart: unless-stopped

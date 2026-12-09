@@ -20,15 +20,15 @@ npm run dev
 - 웹: http://localhost:5173 (서버는 3001번 포트, vite가 프록시해 줘요)
 - 같은 와이파이의 폰으로 테스트할 땐 터미널에 뜨는 `Network: http://192.168.x.x:5173` 주소로 접속하세요
 
-## 배포 (서버 하나로 프론트까지)
+## 배포 (UGREEN NAS Docker, 빌드 없이)
 ```bash
-npm run build   # dist 생성
-npm start       # dist + socket 서버를 PORT(기본 3001)에서 같이 서빙
+npm run release   # release/ 에 화면(dist) + 서버(server.mjs, 의존성 포함 한 파일) 생성
 ```
-Render, Railway, Fly.io 같은 Node 호스팅에 올리면 돼요.
-Render 예시: Build Command `npm install --include=dev && npm run build`, Start Command `npm start`
+1. NAS `docker/gift-draw` 폴더에 `docker-compose.yml`과 `release` 폴더를 올려요
+2. Docker → 프로젝트 → 생성 (저장 경로: `docker/gift-draw`) → 즉시 배포
+3. Cloudflare 터널: `gift.yyyerin.co.kr` → `http://192.168.0.18:3008`
 
-> 방 정보는 서버 메모리에만 있어서, 서버가 재시작되면 방이 사라져요. 하루 쓰기에는 충분해요.
+수정 후 다시 올릴 땐 `npm run release` → NAS의 `release` 폴더를 교체 → 프로젝트 재시작.
 
 ## 구조
 ```

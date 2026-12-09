@@ -251,8 +251,11 @@ setInterval(() => {
 }, 10 * 60 * 1000)
 
 // 배포 시: 빌드된 프론트를 같이 서빙
-const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist')
-if (existsSync(dist)) {
+const here = path.dirname(fileURLToPath(import.meta.url))
+const dist = [process.env.DIST_DIR, path.join(here, 'dist'), path.resolve(here, '../dist')].find(
+  (d): d is string => !!d && existsSync(d),
+)
+if (dist) {
   app.use(express.static(dist))
   app.get(/^(?!\/socket\.io).*/, (_req, res) => res.sendFile(path.join(dist, 'index.html')))
 }

@@ -7,7 +7,8 @@
     "dev": "concurrently -n server,web -c magenta,cyan \"tsx watch server/index.ts\" \"vite --host\"",
     "build": "vite build",
     "start": "NODE_ENV=production tsx server/index.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "release": "vite build --outDir release/dist --emptyOutDir && esbuild server/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=release/server.mjs --external:bufferutil --external:utf-8-validate --banner:js=\"import{createRequire}from'module';const require=createRequire(import.meta.url);\""
   },
   "dependencies": {
     "express": "^5.3.0",
@@ -26,6 +27,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "concurrently": "^10.1.0",
+    "esbuild": "^0.28.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
